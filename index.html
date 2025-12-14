@@ -8,11 +8,11 @@
     <style>
         /* CSS Reset and Global Styles */
         :root {
-            /* Rule 4 & Theme Update: Ocean Blue Accent */
+            /* Color Palette */
             --color-white: #ffffff;
-            --color-light-grey: #f0f4f8; /* Soft background */
-            --color-mid-grey: #e2e8f0; /* Card border/subtle divider */
-            --color-dark-grey: #475569; /* Body text */
+            --color-light-grey: #f0f4f8; 
+            --color-mid-grey: #e2e8f0; 
+            --color-dark-grey: #475569; 
             --color-accent: #1e88e5; /* Deep Ocean Blue Accent */
             --color-text-header: #1e293b;
             --color-text-subtle: #94a3b8;
@@ -44,7 +44,7 @@
             max-width: 1200px; 
             display: grid;
             grid-template-columns: repeat(5, 1fr); 
-            grid-template-rows: auto auto; 
+            grid-template-rows: auto auto auto; 
             gap: 15px; 
         }
 
@@ -58,6 +58,15 @@
             display: flex;
             flex-direction: column;
             overflow: hidden; 
+            
+            /* Theme Tweak 3: Hover Effect */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: default; 
+        }
+        
+        .card:hover:not(.card-6) { 
+            transform: scale(1.01);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
 
         .card h3 {
@@ -78,68 +87,64 @@
             font-weight: 600;
         }
         
-        /* --- Card 1 (Profile) Styling --- */
+        /* --- Card 1 (Profile) STYLES WITH BACKGROUND IMAGE --- */
         .card-1 {
             grid-column: span 2;
             grid-row: span 2;
             justify-content: space-between;
+            
+            /* 1. Set the background image */
+            background-image: url('bg.jpg');
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            
+            /* 2. Position and color adjustments for image contrast */
+            position: relative; 
+            color: var(--color-white); 
         }
-        .profile-info h1 {
-            font-size: 2rem;
-            color: var(--color-text-header);
-            margin-bottom: 5px;
-            font-weight: 900;
-        }
-        .profile-info h2 {
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--color-accent);
-            margin-bottom: 15px;
-        }
-        .profile-info .tagline {
-            font-style: italic;
-            margin-top: 15px;
-            padding-top: 10px;
-            border-top: 1px dashed var(--color-mid-grey);
-            color: var(--color-text-subtle);
-        }
-        .social-links a {
-            display: inline-block;
-            margin-right: 15px;
-            text-decoration: none;
-            color: var(--color-dark-grey);
-            font-weight: 600;
-            transition: color 0.2s;
-        }
-        .social-links a:hover {
-            color: var(--color-accent);
+        
+        /* Optional: Add a subtle overlay to ensure text readability */
+        .card-1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.2); /* 20% dark overlay */
+            border-radius: var(--border-radius);
+            z-index: 1;
         }
 
-        /* --- Card 3 (Subjects) Styling --- */
-        .card-3 {
-            grid-column: span 2;
-            grid-row: span 1;
+        /* Ensure all text content and profile info is above the overlay */
+        .card-1 > * {
+            z-index: 2;
+            position: relative;
         }
-        .stack-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            list-style: none;
-            padding-left: 0;
+        
+        /* Adjusting text colors inside Card 1 for dark background */
+        .card-1 h1, .card-1 h2, .card-1 h3, .card-1 p, .card-1 a {
+            color: var(--color-white);
         }
-        .stack-list li {
-            background-color: var(--color-light-grey);
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid var(--color-mid-grey);
+        .card-1 .accent-text {
+            color: #ffcc00; /* Using a high-contrast yellow/gold for visibility */
+        }
+        .card-1 .tagline {
+            border-top-color: rgba(255, 255, 255, 0.3) !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+        .card-1 .social-links a:hover {
+            color: #ffcc00; /* Keep hover contrast high */
         }
 
-        /* --- Other Card Layouts --- */
+
+        /* --- Other Card Layouts (No changes needed here) --- */
         .card-2 { grid-column: span 1; grid-row: span 1; }
+        .card-3 { grid-column: span 2; grid-row: span 1; }
         .card-4 { grid-column: span 2; grid-row: span 1; }
-        .card-5 { grid-column: span 1; grid-row: span 1; }
+        .card-5 { grid-column: span 1; grid-row: span 1; } 
+        .card-7 { grid-column: span 2; grid-row: span 1; } 
         .card-6 {
             grid-column: 1 / -1; 
             min-height: 80px;
@@ -157,30 +162,10 @@
 
         /* --- Mobile Responsiveness (Vertical Stack) --- */
         @media (max-width: 768px) {
-            body {
-                padding: 15px;
-                align-items: flex-start; 
-            }
-
-            .bento-grid {
-                grid-template-columns: 1fr;
-                grid-auto-flow: row;
-            }
-
-            .card-1, .card-2, .card-3, .card-4, .card-5, .card-6 {
-                grid-column: span 1;
-                grid-row: auto;
-            }
-
-            .card-1 h1 {
-                font-size: 1.5rem;
-            }
-            .card-1 h2 {
-                font-size: 1rem;
-            }
-            .card h3 {
-                font-size: 1.1rem;
-            }
+            body { padding: 15px; align-items: flex-start; }
+            .bento-grid { grid-template-columns: 1fr; grid-auto-flow: row; }
+            .card-1, .card-2, .card-3, .card-4, .card-5, .card-6, .card-7 { grid-column: span 1; grid-row: auto; }
+            .card:hover { transform: none; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03); }
         }
     </style>
 </head>
@@ -200,18 +185,18 @@
             </div>
             <div class="social-links">
                 <h3>Connect</h3>
-                <a href="#">LinkedIn</a>
-                <a href="#">GitHub</a>
-                <a href="#">UMT Portal</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">UMT Portal</a>
             </div>
         </div>
 
         <div class="card card-2">
             <h3>Location</h3>
             <p>Campus: <span class="accent-text">UMT, Kuala Nerus</span></p>
-            <p>Local Time: **<span id="current-time">2:32 PM</span>**</p>
+            <p>Local Time: **<span id="current-time">3:40 PM</span>**</p>
             <p style="margin-top: 10px; font-size: 0.8rem; color: var(--color-text-subtle);">
-                The sea, once it casts its spell, holds one in its net of wonder forever.
+                "The sea, once it casts its spell, holds one in its net of wonder forever."
             </p>
         </div>
 
@@ -247,12 +232,21 @@
                 **Focus:** Relaxation and collecting samples of seaweed/marine life for academic curiosity.
             </p>
         </div>
+        
+        <div class="card card-7">
+            <h3>Why Food Tech Matters in Malaysia</h3>
+            <p class="accent-text" style="margin-bottom: 5px;">
+                Sustainable food security is crucial for our future.
+            </p>
+            <p>
+                By optimizing local processing methods (e.g., fermentation, preservation), we can **reduce food waste** and significantly **improve nutritional quality** across the nation.
+            </p>
+        </div>
 
         <div class="card card-6">
             <h3>🎧 Study Vibe</h3>
             <p>
-                **Placeholder:** Classical Music for Concentration (e.g., Lofi, Instrumental Jazz).
-            </p>
+                **Placeholder:** <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1lcBt7LoEikqYmhUoa2cez?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
 
     </main>
@@ -262,14 +256,16 @@
         function updateTime() {
             const timeElement = document.getElementById('current-time');
             const now = new Date();
-            // Format time as H:MM AM/PM
-            const timeString = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: 'numeric', 
+                minute: '2-digit', 
+                timeZone: 'Asia/Kuala_Lumpur' 
+            });
             if (timeElement) {
                 timeElement.textContent = timeString;
             }
         }
-        updateTime(); // Initial call
-        // Update every minute (60000ms)
+        updateTime(); 
         setInterval(updateTime, 60000);
     </script>
 
