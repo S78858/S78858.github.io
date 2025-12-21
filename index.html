@@ -18,6 +18,7 @@
             --color-text-subtle: #94a3b8;
             --border-radius: 12px;
             --padding-card: 20px;
+            --science-blue: #2c5282;
         }
 
         * {
@@ -58,8 +59,6 @@
             display: flex;
             flex-direction: column;
             overflow: hidden; 
-            
-            /* Theme Tweak 3: Hover Effect */
             transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
             cursor: default; 
         }
@@ -81,30 +80,24 @@
             color: var(--color-dark-grey);
         }
 
-        /* Accent text/icons */
         .accent-text {
             color: var(--color-accent);
             font-weight: 600;
         }
         
-        /* --- Card 1 (Profile) STYLES WITH BACKGROUND IMAGE --- */
+        /* --- Card 1 (Profile) STYLES --- */
         .card-1 {
             grid-column: span 2;
             grid-row: span 2;
             justify-content: space-between;
-            
-            /* 1. Set the background image */
             background-image: url('bg.jpg');
             background-size: cover; 
             background-position: center; 
             background-repeat: no-repeat;
-            
-            /* 2. Position and color adjustments for image contrast */
             position: relative; 
             color: var(--color-white); 
         }
         
-        /* Optional: Add a subtle overlay to ensure text readability */
         .card-1::before {
             content: '';
             position: absolute;
@@ -112,37 +105,88 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-color: rgba(0, 0, 0, 0.2); /* 20% dark overlay */
+            background-color: rgba(0, 0, 0, 0.2); 
             border-radius: var(--border-radius);
             z-index: 1;
         }
 
-        /* Ensure all text content and profile info is above the overlay */
         .card-1 > * {
             z-index: 2;
             position: relative;
         }
         
-        /* Adjusting text colors inside Card 1 for dark background */
         .card-1 h1, .card-1 h2, .card-1 h3, .card-1 p, .card-1 a {
             color: var(--color-white);
         }
         .card-1 .accent-text {
-            color: #ffcc00; /* Using a high-contrast yellow/gold for visibility */
+            color: #ffcc00; 
         }
         .card-1 .tagline {
             border-top-color: rgba(255, 255, 255, 0.3) !important;
             color: rgba(255, 255, 255, 0.8) !important;
         }
-        .card-1 .social-links a:hover {
-            color: #ffcc00; /* Keep hover contrast high */
+
+        /* --- Card 4 (Case Study) Three-Column Layout --- */
+        .card-4 { 
+            grid-column: span 3; 
+            grid-row: span 1; 
         }
 
+        .case-study-content {
+            display: flex;
+            gap: 20px;
+            height: 100%;
+            align-items: stretch;
+        }
 
-        /* --- Other Card Layouts (No changes needed here) --- */
+        .case-study-text {
+            flex: 2;
+        }
+
+        .case-study-action {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-left: 1px solid var(--color-mid-grey);
+            padding-left: 20px;
+            background-color: #f8fafc;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin: -20px -20px -20px 0;
+        }
+
+        /* --- Lab Timer Button Styling --- */
+        .btn-lab-timer {
+            display: inline-block;
+            background-color: var(--science-blue);
+            color: white !important;
+            padding: 14px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(44, 82, 130, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border: none;
+        }
+
+        .btn-lab-timer:hover {
+            background-color: #1a365d;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(44, 82, 130, 0.3);
+        }
+
+        .btn-lab-timer:active {
+            transform: translateY(-1px);
+        }
+
+        /* --- Other Card Layouts --- */
         .card-2 { grid-column: span 1; grid-row: span 1; }
         .card-3 { grid-column: span 2; grid-row: span 1; }
-        .card-4 { grid-column: span 2; grid-row: span 1; }
         .card-5 { grid-column: span 1; grid-row: span 1; } 
         .card-7 { grid-column: span 2; grid-row: span 1; } 
         .card-6 {
@@ -155,16 +199,21 @@
             justify-content: center;
             align-items: center;
         }
-        .card-6 h3 {
-            color: var(--color-white);
-        }
+        .card-6 h3 { color: var(--color-white); }
 
-
-        /* --- Mobile Responsiveness (Vertical Stack) --- */
+        /* --- Mobile Responsiveness --- */
         @media (max-width: 768px) {
             body { padding: 15px; align-items: flex-start; }
             .bento-grid { grid-template-columns: 1fr; grid-auto-flow: row; }
             .card-1, .card-2, .card-3, .card-4, .card-5, .card-6, .card-7 { grid-column: span 1; grid-row: auto; }
+            .case-study-content { flex-direction: column; }
+            .case-study-action { 
+                border-left: none; 
+                border-top: 1px solid var(--color-mid-grey); 
+                padding: 20px; 
+                margin: 0;
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+            }
             .card:hover { transform: none; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03); }
         }
     </style>
@@ -178,10 +227,7 @@
                 <h1>SITI NUR HAWA BINTI CHEK RANI</h1>
                 <h2>Program: <span class="accent-text">Food Science</span></h2>
                 <p>Year: <span class="accent-text">Year 2</span> | Student ID: SMT20244567</p>
-                
-                <p class="tagline">
-                    "Where food meets innovation."
-                </p>
+                <p class="tagline">"Where food meets innovation."</p>
             </div>
             <div class="social-links">
                 <h3>Connect</h3>
@@ -194,7 +240,7 @@
         <div class="card card-2">
             <h3>Location</h3>
             <p>Campus: <span class="accent-text">UMT, Kuala Nerus</span></p>
-            <p>Local Time: **<span id="current-time">3:40 PM</span>**</p>
+            <p>Local Time: <span id="current-time">3:40 PM</span></p>
             <p style="margin-top: 10px; font-size: 0.8rem; color: var(--color-text-subtle);">
                 "The sea, once it casts its spell, holds one in its net of wonder forever."
             </p>
@@ -214,45 +260,43 @@
 
         <div class="card card-4">
             <h3>Recent Case Study</h3>
-            <p class="accent-text" style="font-size: 1rem; margin-bottom: 5px;">
-                Starch Gelatinization in Local Kuih
-            </p>
-            <p>
-                **Objective:** Analyzing and comparing the texture profiles (elasticity and chewiness) of various layers of *Kuih Lapis* prepared with different starch ratios.
-            </p>
-            <a href="#" style="margin-top: 10px;">View Methodology →</a>
+            <div class="case-study-content">
+                <div class="case-study-text">
+                    <p class="accent-text" style="font-size: 1rem; margin-bottom: 5px;">
+                        Starch Gelatinization in Local Kuih
+                    </p>
+                    <p>
+                        <strong>Objective:</strong> Analyzing texture profiles (elasticity and chewiness) of <em>Kuih Lapis</em> prepared with different starch ratios.
+                    </p>
+                    <a href="#" style="margin-top: 10px; display: block;">View Methodology →</a>
+                </div>
+                <div class="case-study-action">
+                    <p style="font-size: 0.75rem; font-weight: 600; margin-bottom: 12px; color: var(--color-dark-grey);">PRECISION TOOLS</p>
+                    <a href="https://s78858.github.io/lab-timer-app/app.html" class="btn-lab-timer" target="_blank">Try My Lab Timer App</a>
+                </div>
+            </div>
         </div>
 
         <div class="card card-5">
             <h3>Hobby</h3>
-            <p>
-                **Activity:** Evening walks at <span class="accent-text">Pantai UMT</span>
-            </p>
-            <p style="margin-top: 5px;">
-                **Focus:** Relaxation and collecting samples of seaweed/marine life for academic curiosity.
-            </p>
+            <p><strong>Activity:</strong> Evening walks at <span class="accent-text">Pantai UMT</span></p>
+            <p style="margin-top: 5px;"><strong>Focus:</strong> Relaxation and collecting marine life samples.</p>
         </div>
         
         <div class="card card-7">
             <h3>Why Food Tech Matters in Malaysia</h3>
-            <p class="accent-text" style="margin-bottom: 5px;">
-                Sustainable food security is crucial for our future.
-            </p>
-            <p>
-                By optimizing local processing methods (e.g., fermentation, preservation), we can **reduce food waste** and significantly **improve nutritional quality** across the nation.
-            </p>
+            <p class="accent-text" style="margin-bottom: 5px;">Sustainable food security is crucial.</p>
+            <p>By optimizing local processing methods, we can <strong>reduce food waste</strong> and <strong>improve nutritional quality</strong> nationwide.</p>
         </div>
 
         <div class="card card-6">
             <h3>🎧 Study Vibe</h3>
-            <p>
-                **Placeholder:** <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1lcBt7LoEikqYmhUoa2cez?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8Ueb9CidYkz" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
 
     </main>
 
     <script>
-        // Simple script to update the time for Card 2
         function updateTime() {
             const timeElement = document.getElementById('current-time');
             const now = new Date();
@@ -268,6 +312,5 @@
         updateTime(); 
         setInterval(updateTime, 60000);
     </script>
-
 </body>
 </html>
